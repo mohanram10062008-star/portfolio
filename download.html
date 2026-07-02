@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Download Center | Mohan Ram</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        @view-transition { navigation: auto; }
+        :root {
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-mint: #2dd4bf;
+            --bg-dark: #030712;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scroll-progress {
+            height: 0%;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple));
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            transition: height 0.1s ease-out;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        .glow-border:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.15);
+            transform: translateY(-5px);
+        }
+        pre {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: #94a3b8;
+        }
+    </style>
+
+
+<style>
+  html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar {
+    display: none !important; width: 0 !important; height: 0 !important;
+  }
+  html, body, * {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+  }
+</style>
+
+<script type="module">
+  (function() {
+    document.addEventListener('wheel', function(e) {
+      if (e.ctrlKey) e.preventDefault();
+    }, { passive: false });
+  })();
+</script>
+</head>
+<body>
+    <div class="scroll-progress" id="progress-bar"></div>
+    <div id="starfield" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <div class="relative min-h-screen flex flex-col">
+        <!-- Shared Navigation -->
+        <sd-component componentId="abb0dcff-521e-4fa4-a32d-ce05cd70b7ba" name="NavigationBar"></sd-component>
+        <sd-component componentId="5bd61319-815d-488c-8dc7-8890178ec983" name="MobileMenu"></sd-component>
+
+        <main class="flex-1 pt-40 pb-20 px-6 relative z-10">
+            <div class="max-w-7xl mx-auto">
+                <!-- Hero Section -->
+                <header class="text-center mb-20 reveal-item">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-blue-500/20 text-blue-400 text-xs font-bold mb-6 tracking-widest uppercase">
+                        <iconify-icon icon="lucide:box"></iconify-icon> Release v1.0.0
+                    </div>
+                    <h1 class="text-6xl md:text-8xl font-extrabold tracking-tighter mb-8">Download Your <span class="gradient-text">Portfolio.</span></h1>
+                    <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-12">Get the full source code for all 8 premium pages, including assets, styles, and interactive components. No build step required.</p>
+                    
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                        <button id="main-download-btn" class="group relative px-10 py-5 rounded-2xl bg-white text-black font-extrabold text-xl flex items-center gap-3 transition-all hover:scale-105 hover:shadow-2xl hover:shadow-white/10">
+                            <iconify-icon icon="lucide:download-cloud" class="text-2xl"></iconify-icon>
+                            Download Complete ZIP
+                            <span class="text-xs font-mono bg-black/5 px-2 py-0.5 rounded ml-2 opacity-60">165 KB</span>
+                        </button>
+                        <div class="flex items-center gap-4">
+                            <a href="#" id="github-src-link" class="w-16 h-16 glass rounded-2xl flex items-center justify-center text-2xl hover:bg-white hover:text-black transition-all">
+                                <iconify-icon icon="lucide:github"></iconify-icon>
+                            </a>
+                            <a href="#" id="vercel-deploy-link" class="px-6 py-4 glass rounded-2xl flex items-center gap-2 text-sm font-bold border border-white/10 hover:border-blue-500/50 transition-all">
+                                <iconify-icon icon="simple-icons:vercel" class="text-xl"></iconify-icon>
+                                Deploy to Vercel
+                            </a>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="grid lg:grid-cols-3 gap-12 mb-32">
+                    <!-- Files Included List -->
+                    <div class="lg:col-span-2 reveal-item">
+                        <h2 class="text-3xl font-extrabold mb-8 tracking-tight">Included Files</h2>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="glass p-5 rounded-2xl flex items-center justify-between border-white/5 group hover:border-blue-500/30 transition-all">
+                                <div class="flex items-center gap-4">
+                                    <iconify-icon icon="lucide:file-code" class="text-2xl text-blue-400"></iconify-icon>
+                                    <div>
+                                        <p class="font-bold text-sm">index.html</p>
+                                        <p class="text-[10px] text-gray-500 uppercase font-mono">Landing Page</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono text-gray-500">25 KB</span>
+                            </div>
+                            <div class="glass p-5 rounded-2xl flex items-center justify-between border-white/5 group hover:border-blue-500/30 transition-all">
+                                <div class="flex items-center gap-4">
+                                    <iconify-icon icon="lucide:file-code" class="text-2xl text-purple-400"></iconify-icon>
+                                    <div>
+                                        <p class="font-bold text-sm">about.html</p>
+                                        <p class="text-[10px] text-gray-500 uppercase font-mono">Narrative Story</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono text-gray-500">18 KB</span>
+                            </div>
+                            <div class="glass p-5 rounded-2xl flex items-center justify-between border-white/5 group hover:border-blue-500/30 transition-all">
+                                <div class="flex items-center gap-4">
+                                    <iconify-icon icon="lucide:file-code" class="text-2xl text-mint-400"></iconify-icon>
+                                    <div>
+                                        <p class="font-bold text-sm">skills.html</p>
+                                        <p class="text-[10px] text-gray-500 uppercase font-mono">Expertise Map</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono text-gray-500">22 KB</span>
+                            </div>
+                            <div class="glass p-5 rounded-2xl flex items-center justify-between border-white/5 group hover:border-blue-500/30 transition-all">
+                                <div class="flex items-center gap-4">
+                                    <iconify-icon icon="lucide:file-code" class="text-2xl text-yellow-400"></iconify-icon>
+                                    <div>
+                                        <p class="font-bold text-sm">projects.html</p>
+                                        <p class="text-[10px] text-gray-500 uppercase font-mono">Gallery Grid</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono text-gray-500">20 KB</span>
+                            </div>
+                            <div class="glass p-5 rounded-2xl flex items-center justify-between border-white/5 group hover:border-blue-500/30 transition-all">
+                                <div class="flex items-center gap-4">
+                                    <iconify-icon icon="lucide:file-code" class="text-2xl text-pink-400"></iconify-icon>
+                                    <div>
+                                        <p class="font-bold text-sm">contact.html</p>
+                                        <p class="text-[10px] text-gray-500 uppercase font-mono">Lead Generation</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono text-gray-500">19 KB</span>
+                            </div>
+                            <div class="glass p-5 rounded-2xl flex items-center justify-between border-white/5 group hover:border-blue-500/30 transition-all">
+                                <div class="flex items-center gap-4">
+                                    <iconify-icon icon="lucide:file-code" class="text-2xl text-blue-500"></iconify-icon>
+                                    <div>
+                                        <p class="font-bold text-sm">resume.html</p>
+                                        <p class="text-[10px] text-gray-500 uppercase font-mono">Professional CV</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono text-gray-500">21 KB</span>
+                            </div>
+                            <div class="glass p-5 rounded-2xl flex items-center justify-between border-white/5 group hover:border-blue-500/30 transition-all">
+                                <div class="flex items-center gap-4">
+                                    <iconify-icon icon="lucide:file-code" class="text-2xl text-amber-500"></iconify-icon>
+                                    <div>
+                                        <p class="font-bold text-sm">certifications.html</p>
+                                        <p class="text-[10px] text-gray-500 uppercase font-mono">Credentials</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono text-gray-500">20 KB</span>
+                            </div>
+                            <div class="glass p-5 rounded-2xl flex items-center justify-between border-white/5 group hover:border-blue-500/30 transition-all">
+                                <div class="flex items-center gap-4">
+                                    <iconify-icon icon="lucide:file-code" class="text-2xl text-indigo-400"></iconify-icon>
+                                    <div>
+                                        <p class="font-bold text-sm">blog.html</p>
+                                        <p class="text-[10px] text-gray-500 uppercase font-mono">Insights</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono text-gray-500">23 KB</span>
+                            </div>
+                        </div>
+
+                        <!-- Folder Structure Visualization -->
+                        <div class="mt-12">
+                            <h3 class="text-xl font-bold mb-6">Folder Structure</h3>
+                            <pre>
+📁 mohan-ram-portfolio/
+├── 📄 index.html
+├── 📄 about.html
+├── 📄 skills.html
+├── 📄 projects.html
+├── 📄 contact.html
+├── 📄 resume.html
+├── 📄 certifications.html
+├── 📄 blog.html
+├── 📁 assets/
+│   ├── 📁 css/ (Tailwind CDN is used)
+│   └── 📁 img/
+└── 📄 README.md</pre>
+                        </div>
+                    </div>
+
+                    <!-- Quick Start Guide Sidebar -->
+                    <aside class="space-y-8">
+                        <div class="glass p-8 rounded-[2.5rem] border-white/5 reveal-item">
+                            <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                                <iconify-icon icon="lucide:zap" class="text-yellow-400"></iconify-icon>
+                                Quick Start
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 text-sm font-bold shrink-0">1</div>
+                                    <p class="text-sm text-gray-400">Extract the downloaded ZIP file to your preferred directory.</p>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 text-sm font-bold shrink-0">2</div>
+                                    <p class="text-sm text-gray-400">Open <b>index.html</b> in any modern browser to view locally.</p>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 text-sm font-bold shrink-0">3</div>
+                                    <p class="text-sm text-gray-400">Edit text/links in HTML files using VS Code or any editor.</p>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 text-sm font-bold shrink-0">4</div>
+                                    <p class="text-sm text-gray-400">Push to GitHub or drop files into Vercel/Netlify for deployment.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass p-8 rounded-[2.5rem] border-white/5 reveal-item">
+                            <h3 class="text-xl font-bold mb-6">Tech Stack Features</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-center gap-3 text-sm text-gray-400">
+                                    <iconify-icon icon="lucide:check" class="text-green-500"></iconify-icon>
+                                    Fully Responsive (Mobile First)
+                                </li>
+                                <li class="flex items-center gap-3 text-sm text-gray-400">
+                                    <iconify-icon icon="lucide:check" class="text-green-500"></iconify-icon>
+                                    Dark/Light Theme Ready
+                                </li>
+                                <li class="flex items-center gap-3 text-sm text-gray-400">
+                                    <iconify-icon icon="lucide:check" class="text-green-500"></iconify-icon>
+                                    Glassmorphism UI Patterns
+                                </li>
+                                <li class="flex items-center gap-3 text-sm text-gray-400">
+                                    <iconify-icon icon="lucide:check" class="text-green-500"></iconify-icon>
+                                    Tailwind CSS Powered
+                                </li>
+                                <li class="flex items-center gap-3 text-sm text-gray-400">
+                                    <iconify-icon icon="lucide:check" class="text-green-500"></iconify-icon>
+                                    Fast CDN-based Assets
+                                </li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- Detailed Guides -->
+                <div class="grid md:grid-cols-2 gap-12 mb-32">
+                    <div class="reveal-item">
+                        <h2 class="text-3xl font-extrabold mb-8 tracking-tight">Local Development</h2>
+                        <div class="glass p-8 rounded-[2.5rem] border-white/5">
+                            <p class="text-gray-400 text-sm mb-6">Run a local server for the best experience (especially for components):</p>
+                            <pre class="mb-6"># Using Python
+python -m http.server 8000
+
+# Using Node.js (npx)
+npx serve .</pre>
+                            <h4 class="font-bold mb-4">Requirements</h4>
+                            <ul class="space-y-3">
+                                <li class="flex gap-3 text-xs text-gray-500 items-center">
+                                    <iconify-icon icon="lucide:monitor"></iconify-icon> Any modern browser (Chrome, Safari, Edge)
+                                </li>
+                                <li class="flex gap-3 text-xs text-gray-500 items-center">
+                                    <iconify-icon icon="lucide:wifi-off"></iconify-icon> Works offline (Styles require internet for CDN)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="reveal-item">
+                        <h2 class="text-3xl font-extrabold mb-8 tracking-tight">Deployment Guide</h2>
+                        <div class="space-y-6">
+                            <div class="glass p-6 rounded-2xl border-white/5 hover:bg-white/5 transition-all group">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 rounded-xl bg-black flex items-center justify-center text-white">
+                                            <iconify-icon icon="simple-icons:vercel" class="text-xl"></iconify-icon>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold">Vercel (Easiest)</p>
+                                            <p class="text-[10px] text-gray-500 uppercase">Drag & Drop or Git Hub Connect</p>
+                                        </div>
+                                    </div>
+                                    <iconify-icon icon="lucide:arrow-right" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                                </div>
+                            </div>
+
+                            <div class="glass p-6 rounded-2xl border-white/5 hover:bg-white/5 transition-all group">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 rounded-xl bg-black flex items-center justify-center text-white">
+                                            <iconify-icon icon="simple-icons:github" class="text-xl"></iconify-icon>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold">GitHub Pages</p>
+                                            <p class="text-[10px] text-gray-500 uppercase">Free static hosting for your repo</p>
+                                        </div>
+                                    </div>
+                                    <iconify-icon icon="lucide:arrow-right" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                                </div>
+                            </div>
+
+                            <div class="glass p-6 rounded-2xl border-white/5 hover:bg-white/5 transition-all group">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 rounded-xl bg-black flex items-center justify-center text-white text-xl">
+                                            <iconify-icon icon="lucide:server"></iconify-icon>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold">Traditional Hosting</p>
+                                            <p class="text-[10px] text-gray-500 uppercase">FTP upload to your own server</p>
+                                        </div>
+                                    </div>
+                                    <iconify-icon icon="lucide:arrow-right" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support/FAQ -->
+                <section class="reveal-item mb-32">
+                    <div class="glass p-12 lg:p-16 rounded-[3rem] border-white/5 text-center relative overflow-hidden">
+                        <div class="absolute bottom-0 right-0 w-64 h-64 bg-purple-600/10 blur-[80px] pointer-events-none"></div>
+                        <h2 class="text-4xl font-extrabold mb-4">Need help customizing?</h2>
+                        <p class="text-gray-400 mb-10 max-w-xl mx-auto">Check out the documentation included in the README.md or reach out for technical support.</p>
+                        <div class="flex justify-center gap-4">
+                            <button class="px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 font-bold transition-all shadow-xl shadow-blue-500/20">View Docs</button>
+                            <button class="px-8 py-4 rounded-xl glass border border-white/10 hover:border-blue-500/50 transition-all font-bold">Contact Support</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <sd-component componentId="ebe980a0-551a-4f69-95c9-eb142256bba5" name="Footer"></sd-component>
+    </div>
+
+    <script>
+        // 1. Starfield
+        const starfield = document.getElementById('starfield');
+        const starsCount = 120;
+        for (let i = 0; i < starsCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.opacity = Math.random() * 0.5;
+            starfield.appendChild(star);
+        }
+
+        // Parallax stars
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                const speed = (index % 5 + 1) * 10;
+                star.style.transform = `translate(${(x - 0.5) * speed}px, ${(y - 0.5) * speed}px)`;
+            });
+        });
+
+        // 2. Reveal Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+
+        // 3. Scroll Progress
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progress-bar').style.height = scrolled + '%';
+        });
+
+        // 4. Download Trigger (Simulated)
+        document.getElementById('main-download-btn').onclick = function() {
+            this.innerHTML = '<iconify-icon icon="lucide:loader-2" class="animate-spin text-2xl"></iconify-icon> Packaging Portfolio...';
+            setTimeout(() => {
+                this.innerHTML = '<iconify-icon icon="lucide:check-circle" class="text-2xl"></iconify-icon> Download Started';
+                this.classList.replace('bg-white', 'bg-green-500');
+                this.classList.add('text-white');
+                // In real implementation: window.location.href = '/portfolio.zip';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

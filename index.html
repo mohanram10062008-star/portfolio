@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohan Ram | Premium Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        @view-transition { navigation: auto; }
+        :root {
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-mint: #2dd4bf;
+            --bg-dark: #030712;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @keyframes circuit-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .circuit-animate {
+            animation: circuit-rotate 60s linear infinite;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        .scroll-progress {
+            height: 0%;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple));
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            transition: height 0.1s ease-out;
+        }
+        .glow-border {
+            position: relative;
+            z-index: 1;
+        }
+        .glow-border::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            z-index: -1;
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .glow-border:hover::after {
+            opacity: 1;
+        }
+        .hex-skill {
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            transition: all 0.3s ease;
+        }
+        .hex-skill:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple-animation {
+            to { transform: scale(4); opacity: 0; }
+        }
+    </style>
+
+
+<style>
+  html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar {
+    display: none !important; width: 0 !important; height: 0 !important;
+  }
+  html, body, * {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+  }
+</style>
+
+<script type="module">
+  (function() {
+    document.addEventListener('wheel', function(e) {
+      if (e.ctrlKey) e.preventDefault();
+    }, { passive: false });
+  })();
+</script>
+</head>
+<body>
+    <div class="scroll-progress" id="progress-bar"></div>
+    
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-xl transition-all duration-500 translate-x-[-100%] lg:hidden">
+        <div class="flex flex-col h-full p-8">
+            <div class="flex justify-between items-center mb-12">
+                <span class="text-2xl font-bold tracking-tighter gradient-text">Mohan Ram</span>
+                <button id="close-menu" class="w-12 h-12 glass rounded-full flex items-center justify-center">
+                    <iconify-icon icon="lucide:x" class="text-2xl"></iconify-icon>
+                </button>
+            </div>
+            <div class="flex flex-col gap-6 text-2xl font-semibold">
+                <a href="#hero" class="hover:text-blue-400 transition-colors">Home</a>
+                <a href="#about" class="hover:text-blue-400 transition-colors">About</a>
+                <a href="#skills" class="hover:text-blue-400 transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-blue-400 transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-blue-400 transition-colors">Contact</a>
+            </div>
+            <div class="mt-auto flex gap-6">
+                <a href="#" class="w-12 h-12 glass rounded-xl flex items-center justify-center"><iconify-icon icon="lucide:github"></iconify-icon></a>
+                <a href="#" class="w-12 h-12 glass rounded-xl flex items-center justify-center"><iconify-icon icon="lucide:linkedin"></iconify-icon></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="relative min-h-screen">
+        <!-- Dynamic Header -->
+        <nav id="main-nav" class="fixed top-0 w-full z-50 px-4 lg:px-6 py-4 transition-all duration-300">
+            <div class="max-w-7xl mx-auto glass rounded-2xl px-6 lg:px-8 py-3 flex items-center justify-between border-transparent transition-all duration-300" id="nav-inner">
+                <a href="#hero" id="nav-logo-link" class="text-xl font-bold tracking-tighter flex items-center gap-2 group">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center transition-all duration-500 group-hover:rotate-[360deg]">
+                        <span class="text-white text-xs">MR</span>
+                    </div>
+                    <span>Mohan Ram</span>
+                </a>
+                
+                <div class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-400">
+                    <a href="#hero" id="nav-home-link" class="hover:text-white transition-colors">Home</a>
+                    <a href="#about" id="nav-about-link" class="hover:text-white transition-colors">About</a>
+                    <a href="#skills" id="nav-skills-link" class="hover:text-white transition-colors">Skills</a>
+                    <a href="#projects" id="nav-projects-link" class="hover:text-white transition-colors">Projects</a>
+                    <a href="#contact" id="nav-contact-link" class="hover:text-white transition-colors">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="#" id="nav-github-link" class="text-2xl text-gray-400 hover:text-white transition-all hover:scale-110">
+                        <iconify-icon icon="lucide:github"></iconify-icon>
+                    </a>
+                    <button id="open-menu" class="lg:hidden text-2xl w-10 h-10 flex items-center justify-center">
+                        <iconify-icon icon="lucide:menu"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section with Starfield -->
+        <section id="hero" class="relative min-h-screen pt-32 pb-20 px-6 overflow-hidden flex items-center">
+            <div id="starfield" class="absolute inset-0 pointer-events-none z-0"></div>
+            
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10">
+                <div>
+                    <div class="reveal-item inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-blue-500/20 text-blue-400 text-xs font-semibold mb-6">
+                        <span class="flex h-2 w-2 rounded-full bg-blue-500 animate-ping"></span>
+                        Available for Internships
+                    </div>
+                    <h1 class="reveal-item text-6xl lg:text-8xl font-extrabold leading-none mb-6 tracking-tighter">
+                        Hi, I'm <span class="gradient-text">Mohan Ram.</span>
+                    </h1>
+                    <h2 class="reveal-item text-xl lg:text-2xl font-light text-gray-300 mb-8 max-w-lg">
+                        Electronics & Communication Engineering Student | <span class="text-blue-400 font-medium">Software Developer</span> | AI & Data Analytics Enthusiast
+                    </h2>
+                    
+                    <div class="reveal-item flex flex-wrap gap-4 mb-12">
+                        <button onclick="window.location.href='#projects'" id="hero-view-projects" class="relative px-8 py-4 rounded-xl bg-blue-600 text-white font-bold flex items-center gap-2 transition-all hover:scale-105 hover:bg-blue-700 shadow-xl shadow-blue-500/20 overflow-hidden group ripple-btn">
+                            View Projects
+                            <iconify-icon icon="lucide:arrow-right" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                        </button>
+                        <a href="#" id="hero-resume-dl" class="px-8 py-4 rounded-xl glass border border-white/10 text-white font-bold flex items-center gap-2 transition-all hover:border-blue-500/50 hover:bg-blue-500/5">
+                            <iconify-icon icon="lucide:download"></iconify-icon>
+                            Resume
+                        </a>
+                    </div>
+                    
+                    <div class="reveal-item flex items-center gap-8 text-gray-500 mono text-xs uppercase tracking-widest">
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="simple-icons:python" class="text-lg text-blue-400"></iconify-icon>
+                            Python
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="simple-icons:typescript" class="text-lg text-blue-500"></iconify-icon>
+                            TypeScript
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="simple-icons:react" class="text-lg text-cyan-400"></iconify-icon>
+                            React
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative flex justify-center lg:justify-end reveal-item">
+                    <div class="relative w-80 h-80 lg:w-[500px] lg:h-[500px] animate-float">
+                        <!-- Complex Avatar Setup -->
+                        <div class="absolute inset-0 rounded-full border border-blue-500/20 animate-pulse"></div>
+                        <div class="absolute inset-4 rounded-full border border-purple-500/10 [animation-duration:10s] animate-spin"></div>
+                        
+                        <!-- Rotating Circuit Overlay -->
+                        <div class="absolute inset-8 circuit-animate opacity-20 pointer-events-none">
+                            <svg viewBox="0 0 100 100" class="w-full h-full text-blue-400">
+                                <path d="M10 50 Q 50 10 90 50 Q 50 90 10 50" fill="none" stroke="currentColor" stroke-width="0.5" />
+                                <circle cx="50" cy="50" r="2" fill="currentColor" />
+                                <path d="M50 10 L50 30 M50 70 L50 90 M10 50 L30 50 M70 50 L90 50" stroke="currentColor" stroke-width="0.5" />
+                            </svg>
+                        </div>
+
+                        <div class="absolute inset-10 rounded-full overflow-hidden glass border-2 border-white/10 p-4 shadow-inner">
+                            <div class="w-full h-full rounded-full bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-t from-blue-600/30 to-transparent"></div>
+                                <iconify-icon icon="lucide:user" class="text-9xl text-white/10"></iconify-icon>
+                                <!-- SVG Portrait Illustration -->
+                                <svg viewBox="0 0 200 200" class="w-4/5 h-4/5 text-white/40 absolute">
+                                    <circle cx="100" cy="80" r="35" fill="none" stroke="currentColor" stroke-width="1" />
+                                    <path d="M60 160 Q 100 120 140 160" fill="none" stroke="currentColor" stroke-width="1" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats Section -->
+        <section class="px-6 py-12 relative z-10">
+            <div class="max-w-7xl mx-auto glass rounded-3xl p-8 grid grid-cols-2 lg:grid-cols-4 gap-8 reveal-item">
+                <div class="text-center">
+                    <div class="text-4xl font-extrabold text-blue-400 mb-1 count-up" data-target="25">0</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500 font-mono">GitHub Repos</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-extrabold text-purple-400 mb-1 count-up" data-target="12">0</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500 font-mono">Projects Built</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-extrabold text-mint-400 mb-1 count-up" style="color: var(--accent-mint)" data-target="850">0</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500 font-mono">Code Commits</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-extrabold text-yellow-400 mb-1 count-up" data-target="45">0</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500 font-mono">Stars Earned</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Highlights with Glow Borders -->
+        <section class="px-6 py-20 relative z-10">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="glow-border glass p-8 rounded-3xl group transition-all duration-500 hover:-translate-y-2 reveal-item">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6 group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="lucide:code" class="text-3xl"></iconify-icon>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 tracking-tight">Software Engineering</h3>
+                        <p class="text-gray-400 leading-relaxed text-sm">
+                            Architecting clean, scalable systems using modern paradigms and high-performance frameworks.
+                        </p>
+                    </div>
+                    <div class="glow-border glass p-8 rounded-3xl group transition-all duration-500 hover:-translate-y-2 reveal-item">
+                        <div class="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-400 mb-6 group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="lucide:brain-circuit" class="text-3xl"></iconify-icon>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 tracking-tight">AI & Data Science</h3>
+                        <p class="text-gray-400 leading-relaxed text-sm">
+                            Leveraging machine learning models and big data analytics to drive intelligent decision-making.
+                        </p>
+                    </div>
+                    <div class="glow-border glass p-8 rounded-3xl group transition-all duration-500 hover:-translate-y-2 reveal-item">
+                        <div class="w-14 h-14 rounded-2xl bg-mint-500/10 flex items-center justify-center text-mint-400 mb-6 group-hover:scale-110 transition-transform" style="color: var(--accent-mint)">
+                            <iconify-icon icon="lucide:cpu" class="text-3xl"></iconify-icon>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 tracking-tight">Embedded Systems</h3>
+                        <p class="text-gray-400 leading-relaxed text-sm">
+                            Bridging the physical and digital worlds with robust electronics and low-level programming.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack Overview -->
+        <section id="skills" class="px-6 py-20">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal-item">
+                    <h2 class="text-4xl font-extrabold tracking-tighter mb-4">Core Tech Stack</h2>
+                    <p class="text-gray-500">Mastering the tools that power the modern web and intelligence.</p>
+                </div>
+                
+                <div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 reveal-item">
+                    <!-- Skill Hexes -->
+                    <div class="flex flex-col items-center gap-2 group">
+                        <div class="w-24 h-24 hex-skill glass flex items-center justify-center text-4xl text-blue-400 group-hover:bg-blue-500/10">
+                            <iconify-icon icon="simple-icons:python"></iconify-icon>
+                        </div>
+                        <span class="text-xs font-mono text-gray-500">Python</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 group">
+                        <div class="w-24 h-24 hex-skill glass flex items-center justify-center text-4xl text-yellow-500 group-hover:bg-yellow-500/10">
+                            <iconify-icon icon="simple-icons:javascript"></iconify-icon>
+                        </div>
+                        <span class="text-xs font-mono text-gray-500">JavaScript</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 group">
+                        <div class="w-24 h-24 hex-skill glass flex items-center justify-center text-4xl text-cyan-400 group-hover:bg-cyan-500/10">
+                            <iconify-icon icon="simple-icons:react"></iconify-icon>
+                        </div>
+                        <span class="text-xs font-mono text-gray-500">React</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 group">
+                        <div class="w-24 h-24 hex-skill glass flex items-center justify-center text-4xl text-blue-600 group-hover:bg-blue-600/10">
+                            <iconify-icon icon="simple-icons:typescript"></iconify-icon>
+                        </div>
+                        <span class="text-xs font-mono text-gray-500">TypeScript</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 group">
+                        <div class="w-24 h-24 hex-skill glass flex items-center justify-center text-4xl text-orange-500 group-hover:bg-orange-500/10">
+                            <iconify-icon icon="simple-icons:aws"></iconify-icon>
+                        </div>
+                        <span class="text-xs font-mono text-gray-500">AWS</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 group">
+                        <div class="w-24 h-24 hex-skill glass flex items-center justify-center text-4xl text-purple-500 group-hover:bg-purple-500/10">
+                            <iconify-icon icon="simple-icons:pytorch"></iconify-icon>
+                        </div>
+                        <span class="text-xs font-mono text-gray-500">PyTorch</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects with Enhanced Hover -->
+        <section id="projects" class="px-6 py-20 bg-black/40">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4 reveal-item">
+                    <div>
+                        <span class="mono text-blue-400 text-xs uppercase tracking-[0.3em] mb-2 block">Selected Work</span>
+                        <h2 class="text-5xl font-extrabold tracking-tighter">Featured Projects</h2>
+                    </div>
+                    <a href="#" id="all-projects-btn" class="group flex items-center gap-2 text-gray-400 hover:text-white transition-all">
+                        View Archive
+                        <iconify-icon icon="lucide:arrow-up-right" class="group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform"></iconify-icon>
+                    </a>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <!-- Project Card 1 -->
+                    <div class="reveal-item group relative h-[500px] rounded-[2rem] overflow-hidden glass border border-white/5 transition-all duration-700 hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(59,130,246,0.3)] hover:border-blue-500/50">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10"></div>
+                        <div class="absolute inset-0 bg-blue-900/20 group-hover:bg-blue-900/30 transition-colors"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <iconify-icon icon="lucide:activity" class="text-[12rem] text-white/5 group-hover:scale-110 group-hover:rotate-12 transition-all duration-700"></iconify-icon>
+                        </div>
+                        
+                        <div class="absolute bottom-0 left-0 w-full p-10 z-20">
+                            <div class="flex gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full glass text-[10px] mono text-blue-400">IOT</span>
+                                <span class="px-3 py-1 rounded-full glass text-[10px] mono text-purple-400">DASHBOARD</span>
+                            </div>
+                            <h3 class="text-3xl font-bold mb-4 tracking-tight group-hover:text-blue-400 transition-colors">Energy Consumption Monitor</h3>
+                            <p class="text-gray-400 mb-8 max-w-sm text-sm leading-relaxed">
+                                Real-time IoT monitoring system with predictive analytics for residential energy optimization.
+                            </p>
+                            <div class="flex gap-4">
+                                <a href="#" id="project-1-link" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-white hover:text-black transition-all">
+                                    <iconify-icon icon="lucide:github" class="text-xl"></iconify-icon>
+                                </a>
+                                <a href="#" id="project-1-live" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-blue-500 transition-all">
+                                    <iconify-icon icon="lucide:external-link" class="text-xl"></iconify-icon>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2 (Placeholder) -->
+                    <div class="reveal-item group relative h-[500px] rounded-[2rem] overflow-hidden glass border border-white/5 transition-all duration-700 hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(167,139,250,0.3)] hover:border-purple-500/50">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <iconify-icon icon="lucide:layout" class="text-[12rem] text-white/5 group-hover:scale-110 transition-all duration-700"></iconify-icon>
+                        </div>
+                        
+                        <div class="absolute bottom-0 left-0 w-full p-10 z-20">
+                            <h3 class="text-3xl font-bold mb-4 tracking-tight group-hover:text-purple-400 transition-colors">Next-Gen Portfolio</h3>
+                            <p class="text-gray-400 mb-8 max-w-sm text-sm">
+                                A hyper-fast personal branding platform built with Next.js and Framer Motion.
+                            </p>
+                            <div class="flex gap-4">
+                                <a href="#" id="project-2-link" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-white hover:text-black transition-all"><iconify-icon icon="lucide:github"></iconify-icon></a>
+                                <a href="#" id="project-2-live" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-purple-500 transition-all"><iconify-icon icon="lucide:external-link"></iconify-icon></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="px-6 py-32 relative">
+             <div class="max-w-4xl mx-auto text-center reveal-item">
+                <h2 class="text-6xl font-extrabold tracking-tighter mb-8">Let's <span class="gradient-text">Innovate</span> Together.</h2>
+                <p class="text-gray-400 text-lg mb-12">Open for interesting projects, internships, and research collaborations.</p>
+                <a href="mailto:hello@mohanram.com" id="footer-cta" class="inline-block px-12 py-5 rounded-full bg-white text-black font-extrabold text-xl hover:scale-110 transition-all shadow-2xl shadow-white/10">
+                    Get In Touch
+                </a>
+             </div>
+        </section>
+
+        <!-- Sticky Footer Navigation -->
+        <footer class="px-6 py-12 border-t border-white/5">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+                <p class="text-gray-500 text-sm mono">&copy; 2024 Mohan Ram. Crafted with passion.</p>
+                <div class="flex gap-8 text-xl text-gray-500">
+                    <a href="#" id="foot-github" class="hover:text-white transition-colors"><iconify-icon icon="lucide:github"></iconify-icon></a>
+                    <a href="#" id="foot-linkedin" class="hover:text-white transition-colors"><iconify-icon icon="lucide:linkedin"></iconify-icon></a>
+                    <a href="#" id="foot-twitter" class="hover:text-white transition-colors"><iconify-icon icon="lucide:twitter"></iconify-icon></a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Scroll Up -->
+        <a href="#hero" id="back-to-top-btn" class="fixed bottom-8 right-8 w-14 h-14 glass rounded-full flex items-center justify-center hover:bg-blue-600 transition-all duration-300 opacity-0 invisible z-50 shadow-2xl group">
+            <iconify-icon icon="lucide:arrow-up" class="group-hover:-translate-y-1 transition-transform"></iconify-icon>
+        </a>
+    </div>
+
+    <script>
+        // 1. Starfield Generator
+        const starfield = document.getElementById('starfield');
+        const starsCount = 150;
+        for (let i = 0; i < starsCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.opacity = Math.random();
+            starfield.appendChild(star);
+        }
+
+        // Parallax Stars
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                const speed = (index % 5 + 1) * 20;
+                star.style.transform = `translate(${(x - 0.5) * speed}px, ${(y - 0.5) * speed}px)`;
+            });
+        });
+
+        // 2. Staggered reveal animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
+
+        // 3. Scroll Progress & Dynamic Nav
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progress-bar').style.height = scrolled + '%';
+
+            const nav = document.getElementById('main-nav');
+            const navInner = document.getElementById('nav-inner');
+            const btt = document.getElementById('back-to-top-btn');
+
+            if (winScroll > 50) {
+                navInner.classList.add('bg-black/60', 'backdrop-blur-2xl', 'border-white/10');
+                navInner.classList.remove('bg-white/3');
+                btt.classList.add('opacity-100', 'visible');
+            } else {
+                navInner.classList.remove('bg-black/60', 'backdrop-blur-2xl', 'border-white/10');
+                navInner.classList.add('bg-white/3');
+                btt.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        // 4. Count up animation for stats
+        const countUpObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-target'));
+                    let count = 0;
+                    const increment = target / 50;
+                    const updateCount = () => {
+                        if (count < target) {
+                            count += increment;
+                            entry.target.innerText = Math.ceil(count);
+                            setTimeout(updateCount, 20);
+                        } else {
+                            entry.target.innerText = target + (target > 500 ? '+' : '');
+                        }
+                    };
+                    updateCount();
+                    countUpObserver.unobserve(entry.target);
+                }
+            });
+        });
+        document.querySelectorAll('.count-up').forEach(el => countUpObserver.observe(el));
+
+        // 5. Ripple Effect
+        document.querySelectorAll('.ripple-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                this.appendChild(ripple);
+                const d = Math.max(this.clientWidth, this.clientHeight);
+                ripple.style.width = ripple.style.height = d + 'px';
+                const x = e.pageX - this.offsetLeft;
+                const y = e.pageY - this.offsetTop;
+                ripple.style.left = x - d/2 + 'px';
+                ripple.style.top = y - d/2 + 'px';
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // 6. Mobile Menu Logic
+        const mobileMenu = document.getElementById('mobile-menu');
+        document.getElementById('open-menu').onclick = () => mobileMenu.style.transform = 'translateX(0)';
+        document.getElementById('close-menu').onclick = () => mobileMenu.style.transform = 'translateX(-100%)';
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.onclick = () => mobileMenu.style.transform = 'translateX(-100%)';
+        });
+    </script>
+</body>
+</html>

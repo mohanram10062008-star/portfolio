@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects Gallery | Mohan Ram</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        @view-transition { navigation: auto; }
+        :root {
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-mint: #2dd4bf;
+            --bg-dark: #030712;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scroll-progress {
+            height: 0%;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple));
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            transition: height 0.1s ease-out;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        .filter-btn.active {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+    </style>
+
+
+<style>
+  html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar {
+    display: none !important; width: 0 !important; height: 0 !important;
+  }
+  html, body, * {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+  }
+</style>
+
+<script type="module">
+  (function() {
+    document.addEventListener('wheel', function(e) {
+      if (e.ctrlKey) e.preventDefault();
+    }, { passive: false });
+  })();
+</script>
+</head>
+<body>
+    <div class="scroll-progress" id="progress-bar"></div>
+
+    <!-- Navigation & Mobile Menu Components -->
+    <sd-component componentId="5bd61319-815d-488c-8dc7-8890178ec983" name="MobileMenu" props='{"activeItem":"projects","homeHref":"https://draft-ebadc681-32b9-4785-a5e8-ead65211ffc3.preview.superdesign.dev","aboutHref":"https://draft-ebadc681-32b9-4785-a5e8-ead65211ffc3.preview.superdesign.dev","skillsHref":"https://draft-3471b3d5-6c84-4b91-912e-703b563e41b5.preview.superdesign.dev","projectsHref":"https://draft-1f1a089f-f1e3-4aeb-8bf3-2edce9e68e10.preview.superdesign.dev","contactHref":"https://draft-654f9558-443d-45f2-a0b2-a04f9018d918.preview.superdesign.dev"}'></sd-component>
+    
+    <sd-component componentId="abb0dcff-521e-4fa4-a32d-ce05cd70b7ba" name="NavigationBar" props='{"activeItem":"projects","homeHref":"https://draft-ebadc681-32b9-4785-a5e8-ead65211ffc3.preview.superdesign.dev","aboutHref":"https://draft-ebadc681-32b9-4785-a5e8-ead65211ffc3.preview.superdesign.dev","skillsHref":"https://draft-3471b3d5-6c84-4b91-912e-703b563e41b5.preview.superdesign.dev","projectsHref":"https://draft-1f1a089f-f1e3-4aeb-8bf3-2edce9e68e10.preview.superdesign.dev","contactHref":"https://draft-654f9558-443d-45f2-a0b2-a04f9018d918.preview.superdesign.dev"}'></sd-component>
+
+    <div class="relative min-h-screen pt-32 pb-20 px-6">
+        <!-- Background Stars -->
+        <div id="starfield" class="absolute inset-0 pointer-events-none z-0"></div>
+
+        <main class="max-w-7xl mx-auto relative z-10">
+            <!-- Header Section -->
+            <header class="text-center mb-16 reveal-item">
+                <span class="mono text-blue-400 text-xs uppercase tracking-[0.3em] mb-4 block">Portfolio Gallery</span>
+                <h1 class="text-6xl md:text-7xl font-extrabold tracking-tighter mb-6">Crafted <span class="gradient-text">Solutions</span></h1>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">An exhibition of my technical journey, ranging from complex IoT ecosystems to high-performance web applications and AI experiments.</p>
+            </header>
+
+            <!-- Filters and Sorting -->
+            <section class="mb-12 reveal-item">
+                <div class="glass rounded-[2rem] p-6 flex flex-col lg:flex-row items-center justify-between gap-8 border-white/5">
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <span class="text-xs mono text-gray-500 mr-2">FILTER BY:</span>
+                        <button class="filter-btn active px-5 py-2 rounded-full border border-white/10 text-xs mono transition-all">All</button>
+                        <button class="filter-btn px-5 py-2 rounded-full border border-white/10 text-xs mono transition-all hover:border-blue-500/50">Web</button>
+                        <button class="filter-btn px-5 py-2 rounded-full border border-white/10 text-xs mono transition-all hover:border-blue-500/50">AI/ML</button>
+                        <button class="filter-btn px-5 py-2 rounded-full border border-white/10 text-xs mono transition-all hover:border-blue-500/50">IoT</button>
+                        <button class="filter-btn px-5 py-2 rounded-full border border-white/10 text-xs mono transition-all hover:border-blue-500/50">Mobile</button>
+                    </div>
+                    <div class="flex items-center gap-4 w-full lg:w-auto">
+                        <div class="relative flex-1 lg:flex-initial group">
+                            <select class="w-full lg:w-48 appearance-none bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-sm text-gray-400 focus:outline-none focus:border-blue-500/50 transition-all">
+                                <option>Sort by: Newest</option>
+                                <option>Sort by: Stars</option>
+                                <option>Sort by: Forked</option>
+                            </select>
+                            <iconify-icon icon="lucide:chevron-down" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></iconify-icon>
+                        </div>
+                        <button class="glass w-10 h-10 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+                            <iconify-icon icon="lucide:layout-grid"></iconify-icon>
+                        </button>
+                        <button class="glass w-10 h-10 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+                            <iconify-icon icon="lucide:list"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Grid -->
+            <section class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <sd-component instance="proj-1" componentId="3d6845c2-a20f-45e7-9c62-5e0df3756526" name="ProjectCard" props='{"githubHref":"#","liveHref":"#"}'></sd-component>
+                <sd-component instance="proj-2" componentId="3d6845c2-a20f-45e7-9c62-5e0df3756526" name="ProjectCard" props='{"githubHref":"#","liveHref":"#"}'></sd-component>
+                <sd-component instance="proj-3" componentId="3d6845c2-a20f-45e7-9c62-5e0df3756526" name="ProjectCard" props='{"githubHref":"#","liveHref":"#"}'></sd-component>
+                <sd-component instance="proj-4" componentId="3d6845c2-a20f-45e7-9c62-5e0df3756526" name="ProjectCard" props='{"githubHref":"#","liveHref":"#"}'></sd-component>
+                <sd-component instance="proj-5" componentId="3d6845c2-a20f-45e7-9c62-5e0df3756526" name="ProjectCard" props='{"githubHref":"#","liveHref":"#"}'></sd-component>
+                <sd-component instance="proj-6" componentId="3d6845c2-a20f-45e7-9c62-5e0df3756526" name="ProjectCard" props='{"githubHref":"#","liveHref":"#"}'></sd-component>
+            </section>
+
+            <!-- Pagination -->
+            <section class="mt-20 flex justify-center reveal-item">
+                <div class="glass px-4 py-2 rounded-2xl flex items-center gap-2">
+                    <button class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-500 hover:text-white transition-colors">
+                        <iconify-icon icon="lucide:chevron-left"></iconify-icon>
+                    </button>
+                    <button class="w-10 h-10 rounded-xl bg-blue-600 text-white font-bold">1</button>
+                    <button class="w-10 h-10 rounded-xl hover:bg-white/5 transition-colors">2</button>
+                    <button class="w-10 h-10 rounded-xl hover:bg-white/5 transition-colors text-gray-500">...</button>
+                    <button class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-500 hover:text-white transition-colors">
+                        <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <sd-component componentId="ebe980a0-551a-4f69-95c9-eb142256bba5" name="Footer"></sd-component>
+    </div>
+
+    <!-- Back to top -->
+    <a href="#" id="back-to-top-btn" class="fixed bottom-8 right-8 w-14 h-14 glass rounded-full flex items-center justify-center hover:bg-blue-600 transition-all duration-300 z-50 shadow-2xl group opacity-0 invisible">
+        <iconify-icon icon="lucide:arrow-up" class="group-hover:-translate-y-1 transition-transform"></iconify-icon>
+    </a>
+
+    <script>
+        // 1. Starfield Generator
+        const starfield = document.getElementById('starfield');
+        const starsCount = 120;
+        for (let i = 0; i < starsCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.opacity = Math.random();
+            starfield.appendChild(star);
+        }
+
+        // 2. Staggered reveal animations
+        const observerOptions = { threshold: 0.1 };
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 80);
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal-item, .group').forEach(el => revealObserver.observe(el));
+
+        // 3. Scroll Progress & Dynamic Elements
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progress-bar').style.height = scrolled + '%';
+
+            const btt = document.getElementById('back-to-top-btn');
+            if (winScroll > 300) {
+                btt.classList.add('opacity-100', 'visible');
+            } else {
+                btt.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        // 4. Parallax Stars
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                const speed = (index % 5 + 1) * 10;
+                star.style.transform = `translate(${(x - 0.5) * speed}px, ${(y - 0.5) * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
